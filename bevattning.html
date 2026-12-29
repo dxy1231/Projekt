@@ -40,6 +40,8 @@ figure a:hover img{outline:2px solid #546459}
 .row{grid-template-columns:1fr minmax(270px,380px);gap:8%}
 video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 @media(max-width:760px){.row,.drawings{display:flex;flex-direction:column;align-items:stretch;gap:24px}.drawings img{height:auto;max-height:380px}header span{font-size:10px}nav{gap:14px 18px}h2{font-size:clamp(26px,7vw,36px)}}
+.foton{display:grid;grid-template-columns:16fr 9fr;gap:22px;margin-top:22px}
+@media(max-width:760px){.foton{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -66,6 +68,14 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <figure><a href="bilder/pump-schema.png"><img src="bilder/pump-schema.png" alt="Drivkortets sex kopplingssteg med transistorer och frihjulsdioder"></a><figcaption>Drivkort · Kopplingsschema ↗</figcaption></figure>
 <figure><a href="bilder/pump-layout.png"><img src="bilder/pump-layout.png" alt="Drivkortets kortlayout med sex transistorer längs vänsterkanten"></a><figcaption>Drivkort · Kortlayout ↗</figcaption></figure>
 </div></div>
+<div class="board" id="montering">
+<h3>Montering i lådan</h3>
+<div class="foton">
+<figure><a href="bilder/kretskort.webp"><img src="bilder/kretskort.webp" alt="De två färdigmonterade kretskorten med kablage och svarta monteringsplattor"></a><figcaption>Drivkortet till vänster och styrkortet till höger. ↗</figcaption></figure>
+<figure><a href="bilder/kapsling.webp"><img src="bilder/kapsling.webp" alt="Öppen kortsida på lådan med skärmens bandkabel och knappens gröna skruvplint"></a><figcaption>Anslutningarna för skärmen och knappen vid lådans öppning. ↗</figcaption></figure>
+</div>
+<p>Jag monterade styrkortet på en 3D-printad platta som löper i spår längs lådans insida. Jag placerade kontakterna för skärmen och knappen precis vid öppningen så att jag enkelt kan koppla loss båda och dra ut plattan med styrkortet.</p>
+</div>
 </section>
 <section class="row" id="grafer">
 <div><small>02 / Mätdata</small><h2>Jordfuktighet över tid</h2>
