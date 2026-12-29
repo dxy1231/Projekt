@@ -1,22 +1,81 @@
 <!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bevattningssystem för växthus - Edvin Åberg</title>
-  <link rel="stylesheet" href="stil.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bevattningssystem för växthus – Edvin Åberg</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9f9f6;color:#191b19;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+main{width:min(90%,1080px);margin:0 auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:18px}
+header,footer{padding:26px 0;font-size:15px;font-weight:600}
+a{color:inherit;text-underline-offset:4px}
+header a,footer a,nav a{text-decoration:none}
+a:hover{text-decoration:underline}
+header span,small{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:bold}
+h1,h2,p,figure{margin:0}
+h1,h2{line-height:1.04;letter-spacing:-.05em}
+h1{font-size:clamp(54px,8vw,98px);margin:32px 0 16px}
+h2{font-size:clamp(30px,3.8vw,48px);text-wrap:balance;overflow-wrap:anywhere}
+p{font-size:clamp(16px,1.5vw,19px);line-height:1.55;color:#454945;max-width:62ch;margin-top:18px}
+.lead{font-size:clamp(19px,2vw,24px);max-width:55ch;line-height:1.4}
+nav{display:flex;flex-wrap:wrap;gap:14px 28px;margin:32px 0;font-size:15px;font-weight:600}
+nav a:hover{color:#315eb0}
+section,footer{border-top:1px solid #cccfc9}
+section{padding:clamp(36px,6vw,74px) 0}
+.row{gap:5%;display:grid;grid-template-columns:38% 57%}
+small{display:block;color:#546459;margin-bottom:16px}
+img,video{display:block;width:100%;border-radius:14px}
+figure a{display:block}
+figcaption{font-size:14px;line-height:1.5;color:#535951;margin-top:10px}
+h1{font-size:clamp(28px,8.75vw,94px)}
+h3{margin:0;font-size:clamp(24px,3vw,34px);letter-spacing:-.04em}
+.board{margin-top:42px}
+.board p{max-width:76ch;margin-top:10px}
+.drawings{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;margin-top:22px}
+.drawings img{object-fit:contain;background:#f4f3ec;height:clamp(230px,31vw,370px)}
+.drawings figure+figure img{background:#001222}
+figure a:hover img{outline:2px solid #546459}
+.row{grid-template-columns:1fr minmax(270px,380px);gap:8%}
+video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
+@media(max-width:760px){.row,.drawings{display:flex;flex-direction:column;align-items:stretch;gap:24px}.drawings img{height:auto;max-height:380px}header span{font-size:10px}nav{gap:14px 18px}h2{font-size:clamp(26px,7vw,36px)}}
+</style>
 </head>
 <body>
-  <article>
-    <a href="index.html">← Alla projekt</a>
-    <div class="info">Eget projekt <b>2026</b></div>
-    <h1>Bevattningssystem för växthus</h1>
-    <img src="bilder/bevattning.jpg" alt="Bevattningssystemets grå styrenhet med pekskärm">
-    <p>Jag byggde ett bevattningssystem till växthuset hemma.</p>
-    <!-- Beskriv hur bevattningen styrs, vilka komponenter du använde och hur du testade systemet.
-    <p>Skriv här.</p>
-    <p><a href="rapport.pdf">Läs projektrapporten (PDF) ↗</a></p>
-    -->
-  </article>
-</body>
-</html>
+<main id="topp">
+<header><a href="index.html">← Alla projekt</a><span>Eget projekt · 2026</span></header>
+<h1>Bevattningssystem<br>för växthus</h1>
+<p class="lead">Jag byggde ett bevattningssystem till växthuset hemma. På pekskärmen kan jag läsa av jordfuktigheten, starta bevattningen och se hur mätvärdena har förändrats över tid.</p>
+<nav aria-label="På sidan"><a href="#kort">01 Kretskortsdesign</a><a href="#grafer">02 Mätdata</a><a href="#demo">03 Demonstration</a></nav>
+<section id="kort">
+<small>01 / Elektronik</small>
+<h2>Kretskortsdesign</h2>
+<p>Jag ritade två kretskort i KiCad. Styrkortet tar emot mätvärden från sensorerna och skickar styrsignaler till drivkortet, som slår på och av pumparna.</p>
+<div class="board">
+<h3>Styrkort</h3>
+<p>Kortet har fyra analoga ingångar för fuktsensorerna och anslutningar för skärmen och knappen. Sex separata styrsignaler går vidare till drivkortet.</p>
+<div class="drawings">
+<figure><a href="bilder/styr-schema.png"><img src="bilder/styr-schema.png" alt="Styrkortets kopplingsschema med fyra sensoringångar och sex styrsignaler"></a><figcaption>Styrkort · Kopplingsschema ↗</figcaption></figure>
+<figure><a href="bilder/styr-layout.webp"><img src="bilder/styr-layout.webp" alt="Styrkortets ledningsdragning mellan stiftlister och anslutningar"></a><figcaption>Styrkort · Kortlayout ↗</figcaption></figure>
+</div></div>
+<div class="board">
+<h3>Drivkort</h3>
+<p>Drivkortet har sex kanaler som kan styra varsin pump. I varje kanal fungerar en MOSFET som strömbrytare. En frihjulsdiod begränsar spänningstoppen när pumpen stängs av.</p>
+<div class="drawings">
+<figure><a href="bilder/pump-schema.png"><img src="bilder/pump-schema.png" alt="Drivkortets sex kopplingssteg med transistorer och frihjulsdioder"></a><figcaption>Drivkort · Kopplingsschema ↗</figcaption></figure>
+<figure><a href="bilder/pump-layout.png"><img src="bilder/pump-layout.png" alt="Drivkortets kortlayout med sex transistorer längs vänsterkanten"></a><figcaption>Drivkort · Kortlayout ↗</figcaption></figure>
+</div></div>
+</section>
+<section class="row" id="grafer">
+<div><small>02 / Mätdata</small><h2>Jordfuktighet över tid</h2>
+<p>Med knappen <strong>LOG</strong> på pekskärmen kan jag visa tidigare mätningar som grafer. I filmen växlar jag mellan sallad och gurka för att se hur jordfuktigheten har varierat i respektive kruka.</p></div>
+<video aria-label="Grafer på bevattningssystemets pekskärm" controls playsinline muted preload="metadata" src="bilder/bevattning-grafer.mp4#t=0.1"></video>
+</section>
+<section class="row" id="demo">
+<div><small>03 / Demonstration</small><h2>Bevattning i växthuset</h2>
+<p>I filmen visar jag hur jag har dragit slangarna fram till plantorna i växthuset.</p></div>
+<video aria-label="Demonstration av bevattningen i växthuset" controls playsinline muted preload="metadata" src="bilder/bevattning-demo.mp4#t=0.1"></video>
+</section>
+<footer><a href="index.html">← Alla projekt</a><a href="#topp">Till toppen ↑</a></footer>
+</main></body></html>
