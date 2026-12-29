@@ -54,3 +54,5 @@ article .info { margin-top: 48px; font-size: 12px }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .kort:hover img { transform: scale(1.045) }
 }
+
+.kort img[src="bilder/robotarm.jpg"] { object-position: center top }
