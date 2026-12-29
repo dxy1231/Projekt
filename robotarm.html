@@ -64,8 +64,8 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <section id="system" class="row">
 <div><small>01 / 05</small><h2>Systemarkitektur</h2>
 <p>En flexsensor mäter hur mycket fingret böjs. En accelerometer och en magnetometer ger information om handskens lutning och riktning.</p>
-<p>Ett kretskort på handsken förmedlar mätvärdena till en Arduino UNO R4. Den omvandlar dem till PWM-signaler som styr fyra servomotorer i handen och tre i armen.</p></div>
-<figure><a href="bilder/systemarkitektur.webp"><img src="bilder/systemarkitektur.webp" alt="Blockdiagram från handskens tre sensorer via kretskort och Arduino till sju servomotorer"></a><figcaption>Signalflödet från handsken till robotarmen. <a href="bilder/systemarkitektur.webp">Öppna diagrammet ↗</a></figcaption></figure>
+<p>Ett kretskort på handsken förmedlar mätvärdena till en mikrokontroller. Den omvandlar dem till PWM-signaler som styr fyra servomotorer i handen och tre i armen.</p></div>
+<figure><a href="signalflode.svg"><img src="signalflode.svg" alt="Blockdiagram från handskens tre sensorer via kretskort och mikrokontroller till sju servomotorer"></a><figcaption>Signalflödet från handsken till robotarmen. <a href="signalflode.svg">Öppna diagrammet ↗</a></figcaption></figure>
 </section>
 <section id="cad">
 <small>02 / 05</small><h2>CAD</h2>
@@ -83,7 +83,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <small>03 / 05</small><h2>Handskens orientering</h2>
 <div class="sensor">
 <div><h3>Accelerometern mäter lutningen</h3>
-<p>Vi monterade en treaxlig accelerometer (ADXL345) på handsken. När handen är stilla eller rör sig långsamt kan vi använda tyngdkraftens riktning som referens. Vi använde komponenterna <i>G</i><sub>px</sub>, <i>G</i><sub>py</sub> och <i>G</i><sub>pz</sub> längs handskens axlar för att beräkna handledens vridning (roll) och armens lutning (pitch).</p></div>
+<p>Vi monterade en treaxlig accelerometer på handsken. När handen är stilla eller rör sig långsamt kan vi använda tyngdkraftens riktning som referens. Vi använde komponenterna <i>G</i><sub>px</sub>, <i>G</i><sub>py</sub> och <i>G</i><sub>pz</sub> längs handskens axlar för att beräkna handledens vridning (roll) och armens lutning (pitch).</p></div>
 </div>
 <div class="ekv">
 <div class="formel"><small>Roll · handledens vridning</small>
@@ -92,7 +92,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <math display="block"><mi>tan</mi><msub><mi>ϕ</mi><mrow><mi>y</mi><mi>x</mi><mi>z</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>G</mi><mrow><mi>p</mi><mi>y</mi></mrow></msub><msqrt><msup><msub><mi>G</mi><mrow><mi>p</mi><mi>x</mi></mrow></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>G</mi><mrow><mi>p</mi><mi>z</mi></mrow></msub><mn>2</mn></msup></msqrt></mfrac></math></div>
 </div>
 <h3>Riktning i ett roterande koordinatsystem</h3>
-<p>Magnetometern (LIS3MDL) mäter jordens magnetfält längs tre axlar som roterar med handsken. Om man lutar handen ändras därför mätvärdena även när handen fortfarande pekar åt samma håll i horisontalplanet.</p>
+<p>Magnetometern mäter jordens magnetfält längs tre axlar som roterar med handsken. Om man lutar handen ändras därför mätvärdena även när handen fortfarande pekar åt samma håll i horisontalplanet.</p>
 <p>För att kompensera för lutningen använde vi vinklarna θ (roll) och ϕ (pitch) för att rotera magnetometerns mätvärden till ett horisontellt koordinatsystem. Ur de horisontella komponenterna <i>X</i><sub>H</sub> och <i>Y</i><sub>H</sub> beräknade vi sedan armens riktning runt den vertikala axeln (yaw).</p>
 <div class="formel mag">
 <div><span><i>Y<sub>H</sub></i> = <i>M<sub>y</sub></i> cos(ϕ)</span> <span>− <i>M<sub>z</sub></i> sin(ϕ)</span></div>
