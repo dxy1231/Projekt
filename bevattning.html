@@ -63,17 +63,18 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <section id="kort">
 <small>02 / Elektronik</small>
 <h2>Kretskortsdesign</h2>
-<p>Jag ritade två kretskort i KiCad. Styrkortet tar emot mätvärden från sensorerna och skickar styrsignaler till drivkortet, som slår på och av pumparna.</p>
+<p>För att realisera systemet skapades två kretskort med varsin funktion. Drivkortet är dimensionerat för att kunna hantera höga strömmar utan att bli för varmt, medan styrkortet fokuserar på signalhantering.</p>
 <div class="board">
 <h3>Styrkort</h3>
-<p>Kortet har fyra analoga ingångar för fuktsensorerna och anslutningar för skärmen och knappen. Sex separata styrsignaler går vidare till drivkortet.</p>
+<p>Styrkortet hanterar fyra analoga ingångar för fuktsensorerna, matningen till fuktsensorerna, anslutningen för skärmen och sex separata styrsignaler som går vidare till drivkortet. Det hanterar även en knapp som används för att sätta på skärmen.</p>
 <div class="drawings">
 <figure><a href="bilder/styr-schema.png"><img src="bilder/styr-schema.png" alt="Styrkortets kopplingsschema med fyra sensoringångar och sex styrsignaler"></a><figcaption>Styrkort · Kopplingsschema ↗</figcaption></figure>
 <figure><a href="bilder/styr-layout.webp"><img src="bilder/styr-layout.webp" alt="Styrkortets ledningsdragning mellan stiftlister och anslutningar"></a><figcaption>Styrkort · Kortlayout ↗</figcaption></figure>
 </div></div>
 <div class="board">
 <h3>Drivkort</h3>
-<p>Drivkortet har sex kanaler som kan styra varsin pump. I varje kanal fungerar en MOSFET som strömbrytare. En frihjulsdiod begränsar spänningstoppen när pumpen stängs av.</p>
+<p>Drivkortet har sex kanaler som kan styra varsin pump. I varje kanal fungerar en MOSFET som strömbrytare. En frihjulsdiod används som skydd vid induktiv last.</p>
+<p>I mitt projekt används endast fyra av sex möjliga pumpar.</p>
 <div class="drawings">
 <figure><a href="bilder/pump-schema.png"><img src="bilder/pump-schema.png" alt="Drivkortets sex kopplingssteg med transistorer och frihjulsdioder"></a><figcaption>Drivkort · Kopplingsschema ↗</figcaption></figure>
 <figure><a href="bilder/pump-layout.png"><img src="bilder/pump-layout.png" alt="Drivkortets kortlayout med sex transistorer längs vänsterkanten"></a><figcaption>Drivkort · Kortlayout ↗</figcaption></figure>
