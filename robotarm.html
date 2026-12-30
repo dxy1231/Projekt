@@ -61,18 +61,18 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <main id="topp">
 <header><a href="index.html">← Alla projekt</a><span>Grupprojekt · 2025</span></header>
 <h1>Robotarm</h1>
-<p class="lead">I kursen Elektronikprojekt vid Uppsala universitet byggde vi en robotarm som styrs med en sensorhandske. När användaren böjer ett finger sluter robothanden sitt grepp.</p>
+<p class="lead">I kursen Elektronikprojekt vid Uppsala universitet byggde vi en robotarm som styrs med hjälp av en accelerometer, en magnetometer och flexsensorer monterade på en handske. Armen styrs i tre frihetsgrader, medan robothandens fingrar kan böjas med god precision.</p>
 <nav aria-label="Innehåll"><a href="#system">Systemarkitektur</a><a href="#cad">CAD</a><a href="#orientering">Orientering</a><a href="#kalibrering">Kalibrering</a><a href="#demo">Demonstration ↓</a></nav>
 <section id="system" class="row">
 <div><small>01 / 05</small><h2>Systemarkitektur</h2>
 <p>En flexsensor mäter hur mycket fingret böjs. En accelerometer och en magnetometer ger information om handskens lutning och riktning.</p>
-<p>Ett kretskort på handsken förmedlar mätvärdena till en mikrokontroller. Den omvandlar dem till PWM-signaler som styr fyra servomotorer i handen och tre i armen.</p></div>
-<figure><a href="signalflode.svg"><img src="signalflode.svg" alt="Blockdiagram från handskens tre sensorer via kretskort och mikrokontroller till sju servomotorer"></a><figcaption>Signalflödet från handsken till robotarmen. <a href="signalflode.svg">Öppna diagrammet ↗</a></figcaption></figure>
+<p>Ett kretskort på handsken förmedlar mätvärdena till en mikrokontroller. Den omvandlar dem till PWM-signaler. Systemet är dimensionerat för fem servomotorer i handen och tre i armen.</p></div>
+<figure><a href="signalflode.svg"><img src="signalflode.svg" alt="Blockdiagram från handskens tre sensorer via kretskort och mikrokontroller till sju servomotorer"></a><figcaption>Signalflödet från handsken till robotarmen, med fyra handservon illustrerade. <a href="signalflode.svg">Öppna diagrammet ↗</a></figcaption></figure>
 </section>
 <section id="cad">
 <small>02 / 05</small><h2>CAD</h2>
-<p>För att rotera handleden placerade vi en servomotor i ett cylindriskt fäste och kopplade motorns axel till en platta på underarmen.</p>
-<p>Fingrarna böjs när servomotorerna drar i fiskelinor genom kanaler i de 3D-printade delarna. När linorna släpps drar elastiska band tillbaka fingrarna.</p>
+<p>För att rotera handleden placerade vi en servomotor i ett cylindriskt fäste och kopplade motorns axel till en platta på underarmen. Underarmen anslöts via ett vinkelfäste till nästa servomotor, som i sin tur kopplades till motorhållaren med hjälp av en bygel.</p>
+<p>Tanken var att hålla armens vikt nere och fördela massan så att tyngdpunkten låg gynnsamt i förhållande till infästningarna. På så sätt skulle de relativt små 3D-printade delarna kunna bära upp konstruktionen. Den begränsade projekttiden gjorde att vi inte hann utveckla alternativa mekaniska lösningar.</p>
 <div class="grid">
 <figure><a href="bilder/cad1.webp"><img src="bilder/cad1.webp" alt="CAD-modell av cylindriskt servofäste"></a><figcaption>Cylindriskt servofäste</figcaption></figure>
 <figure><a href="bilder/cad2.webp"><img src="bilder/cad2.webp" alt="CAD-modell av servofäste från insidan"></a><figcaption>Servofäste från insidan</figcaption></figure>
@@ -84,6 +84,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <div class="external-cad">
 <h3>Externa modeller av robothanden</h3>
 <p>Modellerna av handens delar och fingret är hämtade online och är inte vår egen CAD-konstruktion.</p>
+<p>Fingrarna böjs när servomotorerna drar i fiskelinor genom kanaler i de 3D-printade delarna. När linorna släpps drar elastiska band tillbaka fingrarna.</p>
 <div class="grid">
 <figure><a href="bilder/hand-extern-1.webp"><img src="bilder/hand-extern-1.webp" alt="Extern CAD-modell av handen"></a><figcaption>Handdel</figcaption></figure>
 <figure><a href="bilder/hand-extern-2.webp"><img src="bilder/hand-extern-2.webp" alt="Extern CAD-modell av handens öppna del"></a><figcaption>Handens öppna del</figcaption></figure>
