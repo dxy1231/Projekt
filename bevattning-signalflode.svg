@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="432" viewBox="0 0 1120 432" role="img" aria-labelledby="title desc">
   <title id="title">Systemarkitektur för bevattningssystemet</title>
-  <desc id="desc">Fyra jordfuktighetssensorer skickar analoga mätvärden till mikrokontrollern via styrkortet, som också förmedlar sensormatning i motsatt riktning. Pekskärmen kommunicerar med mikrokontrollern via styrkortet och dess matning styrs från mikrokontrollern. Mikrokontrollern skickar styrsignaler via styrkortet till drivkortet som aktiverar fyra pumpar.</desc>
+  <desc id="desc">Fyra jordfuktighetssensorer skickar analoga mätvärden till mikrokontrollern via styrkortet, som också förmedlar sensormatning i motsatt riktning. Pekskärmen kommunicerar med mikrokontrollern via styrkortet och dess matning styrs från mikrokontrollern. Tryckknappen skickar en signal via styrkortet till mikrokontrollern. Mikrokontrollern skickar styrsignaler via styrkortet till drivkortet som aktiverar fyra pumpar.</desc>
   <defs>
     <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
       <path d="M8 0H0V8" fill="none" stroke="#262626" stroke-width=".7"/>
@@ -39,6 +39,8 @@
     <text x="114" y="183">Sensor 4</text>
     <rect class="box" x="20" y="254" width="188" height="81"/>
     <text x="114" y="300">Pekskärm</text>
+    <rect class="box" x="20" y="360" width="188" height="42"/>
+    <text x="114" y="386">Knapp</text>
   </g>
   <!-- Kretskort och mikrokontroller -->
   <g class="node">
@@ -55,10 +57,10 @@
     <text class="signal" x="289" y="86">Analog data ×4</text>
     <path class="wire" d="M370 151H208"/>
     <text class="signal" x="289" y="142">Sensormatning</text>
-    <path class="wire" d="M508 73H698"/>
-    <text class="signal" x="603" y="64">Analog data ×4</text>
-    <path class="wire" d="M698 116H508"/>
-    <text class="signal" x="603" y="107">Sensormatning</text>
+    <path class="wire" d="M508 63H698"/>
+    <text class="signal" x="603" y="54">Analog data ×4</text>
+    <path class="wire" d="M698 101H508"/>
+    <text class="signal" x="603" y="92">Sensormatning</text>
   </g>
   <!-- Skärmens tvåvägskommunikation och matning -->
   <g>
@@ -66,14 +68,19 @@
     <text class="signal" x="289" y="267">Data</text>
     <path class="wire" d="M370 315H208"/>
     <text class="signal" x="289" y="306">Skärmmatning</text>
-    <path class="wire both" d="M508 159H698"/>
-    <text class="signal" x="603" y="150">Data</text>
-    <path class="wire" d="M698 202H508"/>
-    <text class="signal" x="603" y="193">Styrning av skärmmatning</text>
+    <path class="wire both" d="M508 139H698"/>
+    <text class="signal" x="603" y="130">Data</text>
+    <path class="wire" d="M698 177H508"/>
+    <text class="signal" x="603" y="168">Styrning av skärmmatning</text>
   </g>
+  <!-- Tryckknappens signal -->
+  <path class="wire" d="M208 381H370"/>
+  <text class="signal" x="289" y="372">Knappsignal</text>
+  <path class="wire" d="M508 253H698"/>
+  <text class="signal" x="603" y="244">Knappsignal</text>
   <!-- Pumpstyrning -->
-  <path class="wire" d="M698 245H508"/>
-  <text class="signal" x="603" y="236">Styrsignaler</text>
+  <path class="wire" d="M698 215H508"/>
+  <text class="signal" x="603" y="206">Styrsignaler</text>
   <path class="wire" d="M508 360H698"/>
   <text class="signal" x="603" y="351">Styrsignaler</text>
   <text class="group-title" x="1032.5" y="238">Pumpar ×4</text>
