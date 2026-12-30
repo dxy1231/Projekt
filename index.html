@@ -9,12 +9,18 @@
     main h1 { margin-bottom: 16px }
     .intro { max-width: 76ch; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5;
       color: #454945; margin: 0 0 clamp(24px, 4vh, 40px); text-wrap: pretty }
+    .intro p { margin: 0 }
+    .intro p + p { margin-top: 12px }
   </style>
 </head>
 <body>
   <main>
     <h1>Projekt <span>- Edvin Åberg</span></h1>
-    <p class="intro">När jag arbetade med de här projekten hade jag inga planer på att visa dem på nätet. Därför är delar av arbetet sparsamt dokumenterade. Jag lärde mig mycket av båda projekten, särskilt av att bygga bevattningssystemet på egen hand. En lärdom jag tar med mig till nästa projekt är att tänka på hur elektroniken ska monteras och tas ut redan när jag ritar kretskorten.</p>
+    <div class="intro">
+      <p>Här presenteras en översikt av två praktiska projekt som jag har arbetat med: en robothand som utvecklades i grupp och ett bevattningssystem som jag byggde på egen hand under sommaren. Inget av projekten var från början avsett att presenteras på nätet, vilket innebär att dokumentationen är begränsad. Demonstrationsvideorna kompletteras därför med beskrivande text där det behövs.</p>
+      <p>Bevattningssystemet bygger inte på någon särskilt avancerad teori. Utmaningen har snarare varit att skapa ett tillförlitligt och säkert system med en genomtänkt och prydlig konstruktion, vilket har krävt noggrann planering och ett omsorgsfullt praktiskt genomförande.</p>
+      <p>Jag har lärt mig mycket av båda projekten och ser fram emot nästa projekt, där jag planerar att höja den tekniska svårighetsgraden avsevärt och samtidigt förbättra designen och utförandet.</p>
+    </div>
     <nav aria-label="Välj projekt">
       <a class="kort" href="bevattning.html">
         <img src="bilder/bevattning.jpg" alt="">
