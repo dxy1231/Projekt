@@ -94,7 +94,9 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <small>03 / 05</small><h2>Handskens orientering</h2>
 <div class="sensor">
 <div><h3>Accelerometern mäter lutningen</h3>
-<p>Vi monterade en treaxlig accelerometer på handsken. När handen är stilla eller rör sig långsamt kan vi använda tyngdkraftens riktning som referens. Beteckningarna <i>G</i><sub>px</sub>, <i>G</i><sub>py</sub> och <i>G</i><sub>pz</sub> avser accelerometerns mätvärden längs sensorns lokala x-, y- och z-axlar. Vid stillastående motsvarar de tyngdaccelerationens projektioner, med tecken enligt sensorns konvention. Vid rörelse påverkas värdena även av handens acceleration. Vi använde dessa komponenter för att beräkna handledens vridning (roll) och armens lutning (pitch).</p></div>
+<p>Vi monterade en treaxlig accelerometer på handsken. När handen är stilla eller rör sig långsamt kan vi använda tyngdkraftens riktning som referens. Vid snabba handrörelser tillkommer accelerationskomponenter som inte härrör från tyngdkraften, vilket kan påverka uppskattningen av lutningen. Under våra tester visade sig detta dock inte vara något problem, även vid vad vi bedömde som relativt snabba handrörelser.</p>
+<p>Beteckningarna <i>G</i><sub>px</sub>, <i>G</i><sub>py</sub> och <i>G</i><sub>pz</sub> avser accelerometerns mätvärden längs sensorns lokala x-, y- och z-axlar, vilka vid stillastående motsvarar tyngdaccelerationens projektioner på respektive axel, med tecken enligt sensorns konvention.</p>
+<p>Utifrån dessa komponenter beräknades handledens vridning (roll) och armens lutning (pitch) enligt ekvationerna nedan.</p></div>
 </div>
 <div class="ekv">
 <div class="formel"><small>Roll · handledens vridning</small>
