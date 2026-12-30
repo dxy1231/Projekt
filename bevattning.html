@@ -42,6 +42,9 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 @media(max-width:760px){.row,.drawings{display:flex;flex-direction:column;align-items:stretch;gap:24px}.drawings img{height:auto;max-height:380px}header span{font-size:10px}nav{gap:14px 18px}h2{font-size:clamp(26px,7vw,36px)}}
 .foton{display:grid;grid-template-columns:16fr 9fr;gap:22px;margin-top:22px}
 @media(max-width:760px){.foton{grid-template-columns:1fr}}
+.systemdiagram{margin-top:24px}
+.systemdiagram figcaption a{display:inline}
+#system p{max-width:76ch}
 </style>
 </head>
 <body>
@@ -49,9 +52,16 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <header><a href="index.html">← Alla projekt</a><span>Eget projekt · 2026</span></header>
 <h1>Bevattningssystem<br>för växthus</h1>
 <p class="lead">För att automatisera bevattningen i växthuset hemma byggde jag ett system med fyra individuellt styrda pumpar och jordfuktighetssensorer. Systemet mäter jordfuktigheten under dagen och bevattnar automatiskt vid behov. Mätdata loggas och presenteras i form av grafer.</p>
-<nav aria-label="På sidan"><a href="#kort">01 Kretskortsdesign</a><a href="#grafer">02 Mätdata</a><a href="#demo">03 Demonstration</a></nav>
+<nav aria-label="På sidan"><a href="#system">01 Systemarkitektur</a><a href="#kort">02 Kretskortsdesign</a><a href="#grafer">03 Mätdata</a><a href="#demo">04 Demonstration</a></nav>
+<section id="system">
+<small>01 / Systemarkitektur</small>
+<h2>Systemarkitektur</h2>
+<p>De fyra jordfuktighetssensorerna förmedlar analoga mätvärden till mikrokontrollern via styrkortet. Styrkortet leder även matningen till sensorerna och förmedlar kommunikationen med pekskärmen, vars matning styrs från mikrokontrollern.</p>
+<p>Mikrokontrollern skickar styrsignaler via styrkortet till drivkortet, som i sin tur aktiverar pumparna.</p>
+<figure class="systemdiagram"><a href="bevattning-signalflode.svg"><img src="bevattning-signalflode.svg" alt="Blockdiagram över fyra sensorer, pekskärm, styrkort, mikrokontroller, drivkort och fyra pumpar med signalernas riktning och matning markerade"></a><figcaption>Signalflödet i bevattningssystemet. <a href="bevattning-signalflode.svg">Öppna diagrammet ↗</a></figcaption></figure>
+</section>
 <section id="kort">
-<small>01 / Elektronik</small>
+<small>02 / Elektronik</small>
 <h2>Kretskortsdesign</h2>
 <p>Jag ritade två kretskort i KiCad. Styrkortet tar emot mätvärden från sensorerna och skickar styrsignaler till drivkortet, som slår på och av pumparna.</p>
 <div class="board">
@@ -78,12 +88,12 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 </div>
 </section>
 <section class="row" id="grafer">
-<div><small>02 / Mätdata</small><h2>Jordfuktighet över tid</h2>
+<div><small>03 / Mätdata</small><h2>Jordfuktighet över tid</h2>
 <p>Med knappen <strong>LOG</strong> på pekskärmen kan jag visa tidigare mätningar som grafer. I filmen växlar jag mellan sallad och gurka för att se hur jordfuktigheten har varierat i respektive kruka.</p></div>
 <video aria-label="Grafer på bevattningssystemets pekskärm" controls playsinline muted preload="metadata" src="bilder/bevattning-grafer.mp4#t=0.1"></video>
 </section>
 <section class="row" id="demo">
-<div><small>03 / Demonstration</small><h2>Bevattning i växthuset</h2>
+<div><small>04 / Demonstration</small><h2>Bevattning i växthuset</h2>
 <p>I filmen visar jag hur jag har dragit slangarna fram till plantorna i växthuset.</p></div>
 <video aria-label="Demonstration av bevattningen i växthuset" controls playsinline muted preload="metadata" src="bilder/bevattning-demo.mp4#t=0.1"></video>
 </section>
