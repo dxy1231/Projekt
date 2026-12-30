@@ -96,7 +96,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <div><h3>Accelerometern mäter lutningen</h3>
 <p>Vi monterade en treaxlig accelerometer på handsken. När handen är stilla eller rör sig långsamt kan vi använda tyngdkraftens riktning som referens. Vid snabba handrörelser tillkommer accelerationskomponenter som inte härrör från tyngdkraften, vilket kan påverka uppskattningen av lutningen. Under våra tester visade sig detta dock inte vara något problem, även vid vad vi bedömde som relativt snabba handrörelser.</p>
 <p>Beteckningarna <i>G</i><sub>px</sub>, <i>G</i><sub>py</sub> och <i>G</i><sub>pz</sub> avser accelerometerns mätvärden längs sensorns lokala x-, y- och z-axlar, vilka vid stillastående motsvarar tyngdaccelerationens projektioner på respektive axel, med tecken enligt sensorns konvention.</p>
-<p>Utifrån dessa komponenter beräknades handledens vridning (roll) och armens lutning (pitch) enligt ekvationerna nedan.</p></div>
+<p>Utifrån dessa komponenter beräknades handledens vridning (roll) och armens lutning (pitch) enligt den etablerade metod som beskrivs i <a href="https://www.nxp.com/docs/en/application-note/AN3461.pdf">Mark Pedley, AN3461 – Tilt Sensing Using a Three-Axis Accelerometer</a> (ekvation 28–29). Beteckningarna roll och pitch avser här robotarmens rörelser utifrån sensorns montering.</p></div>
 </div>
 <div class="ekv">
 <div class="formel"><small>Roll · handledens vridning</small>
@@ -117,6 +117,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <div><small>04 / 05</small><h2>Kalibrering av magnetometern</h2>
 <p>När en ideal treaxlig magnetometer roteras i ett konstant magnetfält förändras mätvärdena längs de enskilda axlarna, men den uppmätta magnetfältstyrkans belopp förblir detsamma oavsett fältets riktning relativt sensorn. Mätpunkterna bildar därför en sfär centrerad kring origo, där radien motsvarar magnetfältets styrka.</p>
 <p>Magnetiska störningar från exempelvis ferromagnetiska material och elektriska strömmar kan förvränga magnetometerns mätvärden. Hard-iron-störningar förskjuter mätvärdenas centrum, medan soft-iron-störningar kan förvränga den sfäriska formen till en ellipsoid.</p>
+<p>Vi använde en förenklad min–max-kalibrering med axelvis offset- och skalningskorrektion. För bakgrunden till metoden hänvisade vi i projektrapporten till <a href="https://ez.analog.com/mems/w/documents/4493/hard-soft-iron-correction-for-magnetometer-measurements">Analog Devices – Hard &amp; Soft Iron Correction for Magnetometer Measurements</a>.</p>
 <p>Vi roterade handsken i olika riktningar och registrerade magnetometerns maximala och minimala mätvärden för var och en av de tre axlarna.</p></div>
 <figure><a href="bilder/kalibrering.webp"><img class="plot" src="bilder/kalibrering.webp" alt="En röd förskjuten ellipsoid och en blå centrerad sfär i tre dimensioner"></a><figcaption>Principexempel före (rött) och efter (blått) kalibrering. Figur från <a href="https://ieeexplore.ieee.org/document/7164242">Wu och Shi, On Calibration of Three-Axis Magnetometer ↗</a>.</figcaption></figure>
 </div>
@@ -135,7 +136,7 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <div class="formel"><small>Korrigerat mätvärde</small>
 <math display="block"><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mtext>korr</mtext></mrow></msub><mo>=</mo><mo>(</mo><msub><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mtext>rå</mtext></mrow></msub><mo>−</mo><msub><mi>o</mi><mi>i</mi></msub><mo>)</mo><msub><mi>s</mi><mi>i</mi></msub></math></div>
 </div>
-<p>Med denna enkla axelvisa kalibrering kan mätvärdena centreras och få mer likartad bredd i de tre riktningarna. Metoden korrigerar dock inte all förvrängning mellan axlarna.</p>
+<p>Med denna enkla axelvisa kalibrering kan mätvärdena centreras och få mer likartad bredd i de tre riktningarna. Metoden korrigerar dock inte all förvrängning mellan axlarna. Samma förenklade min–max-metod beskrivs även i <a href="https://www.diva-portal.org/smash/get/diva2:1449945/FULLTEXT01.pdf#page=53">Brenner och Hultmar, Robust Drone Mission in the Arctic</a> (Uppsala universitet, 2020).</p>
 </section>
 <section id="demo" class="row">
 <div><small>05 / 05</small><h2>Demonstration</h2>
