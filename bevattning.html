@@ -61,6 +61,7 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <h2>Systemarkitektur</h2>
 <p>De fyra jordfuktighetssensorerna förmedlar analoga mätvärden till mikrokontrollern via styrkortet. Styrkortet leder även matningen till sensorerna och förmedlar kommunikationen med pekskärmen, vars matning styrs från mikrokontrollern. Även knappens signal går via styrkortet till mikrokontrollern.</p>
 <p>Mikrokontrollern skickar styrsignaler via styrkortet till drivkortet, som i sin tur aktiverar pumparna.</p>
+<p>Systemets övergripande spänningsmatning visas inte i diagrammet. Nätaggregatet levererar 12 V likspänning och en DC/DC-omvandlare sänker spänningen till 5 V. De två spänningsnivåerna förser systemets olika delar med den matningsspänning som behövs.</p>
 <figure class="systemdiagram"><a href="bevattning-signalflode.svg"><img src="bevattning-signalflode.svg" alt="Blockdiagram över fyra sensorer, pekskärm, knapp, styrkort, mikrokontroller, drivkort och fyra pumpar med signalernas riktning och matning markerade"></a><figcaption>Signalflödet i bevattningssystemet. <a href="bevattning-signalflode.svg">Öppna diagrammet ↗</a></figcaption></figure>
 </section>
 <section id="kort">
