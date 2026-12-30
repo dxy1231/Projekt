@@ -141,12 +141,14 @@ math,.mag{font-family:"Cambria Math","Times New Roman",serif;font-size:clamp(21p
 <section id="demo" class="row">
 <div><small>05 / 05</small><h2>Demonstration</h2>
 <p>I filmen syns sensorhandsken och robotarmen samtidigt. Följ hur greppet förändras när användaren böjer och sträcker fingret.</p>
-<p>Eftersom vi har begränsad videodokumentation från testerna visar vi här en körning där robotarmen vrider sig åt motsatt håll mot handsken. Vid det här testet var rotationsriktningen omvänd i koden.</p></div>
+<p>Eftersom vi har begränsad videodokumentation från testerna visar vi här en körning där robotarmen vrider sig åt motsatt håll mot handsken. Vid det här testet var rotationsriktningen omvänd i koden.</p>
+<p>På grund av magnetometerns känslighet för variationer i mätvärdena delades styrningen av sidledsrotationen upp i diskreta vinkellägen för att undvika att små förändringar i signalen gav upphov till rörelser.</p></div>
 <video controls muted playsinline preload="metadata" aria-label="Ljudlös demonstration av sensorhandsken och robotarmen" src="bilder/robotarm-demo.mp4#t=0.1"><a href="bilder/robotarm-demo.mp4">Öppna videon</a></video>
 </section>
 <aside id="utvardering" aria-labelledby="slutord">
 <h2 id="slutord">Utvärdering</h2>
-<p>Det här var mitt första elektronikprojekt. Vi kunde styra greppet, vrida handleden och luta armen med handsken. Tidsbristen gjorde att vi inte hann få till en tillförlitlig styrning i sidled. Om jag gjorde om projektet skulle jag testa sensorerna tillsammans med mekaniken tidigare för att få mer tid till felsökning.</p>
+<p>Det här var mitt första elektronikprojekt. Vi kunde styra greppet, vrida handleden och luta armen med handsken. Magnetometerns manuella kalibrering fungerade relativt bra vid rotation i markplanet, men blev mindre tillförlitlig när armen lutades (pitch). En sannolik förklaring är begränsningarna i den förenklade kalibreringsmetoden, vilket vi inte hann undersöka närmare på grund av tidsbrist.</p>
+<p>Om jag gjorde om projektet skulle jag logga mätvärden från magnetometern under rotation i flera riktningar och visualisera dem som ett tredimensionellt punktmoln. Genom att anpassa en ellipsoid till mätpunkterna skulle en mer fullständig kalibrering kunna göras. Att manuellt läsa av extremvärden på datorn under rotation gör det svårt att säkerställa att hela mätområdet täcks.</p>
 </aside>
 <footer><a href="index.html">← Alla projekt</a><a href="#topp">Till toppen ↑</a></footer>
 </main></body></html>
