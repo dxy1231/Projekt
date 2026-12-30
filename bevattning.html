@@ -44,7 +44,7 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 @media(max-width:760px){.foton{grid-template-columns:1fr}}
 .systemdiagram{margin-top:24px}
 .systemdiagram figcaption a{display:inline}
-#system p,#sensordata p,#automation p{max-width:76ch}
+#system p,#sensordata p,#driftsakerhet p,#automation p{max-width:76ch}
 #utvardering{border-top:1px solid #cccfc9;padding:36px 0}
 #utvardering h2{font-size:28px}
 #utvardering p{max-width:76ch;margin-top:12px}
@@ -55,7 +55,7 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <header><a href="index.html">← Alla projekt</a><span>Eget projekt · 2026</span></header>
 <h1>Bevattningssystem<br>för växthus</h1>
 <p class="lead">För att automatisera bevattningen i växthuset hemma byggde jag ett system med fyra individuellt styrda pumpar och jordfuktighetssensorer. Systemet mäter jordfuktigheten under dagen och bevattnar automatiskt vid behov. Mätdata loggas och presenteras i form av grafer.</p>
-<nav aria-label="På sidan"><a href="#system">01 Systemarkitektur</a><a href="#kort">02 Kretskortsdesign</a><a href="#sensordata">03 Hantering av sensordata</a><a href="#automation">04 Automation</a><a href="#grafer">05 Mätdata</a><a href="#manuell">06 Manuell styrning och kalibrering</a><a href="#demo">07 Demonstration</a></nav>
+<nav aria-label="På sidan"><a href="#system">01 Systemarkitektur</a><a href="#kort">02 Kretskortsdesign</a><a href="#sensordata">03 Hantering av sensordata</a><a href="#driftsakerhet">04 Driftsäkerhet</a><a href="#automation">05 Automation</a><a href="#grafer">06 Mätdata</a><a href="#manuell">07 Manuell styrning och kalibrering</a><a href="#demo">08 Demonstration</a></nav>
 <section id="system">
 <small>01 / Systemarkitektur</small>
 <h2>Systemarkitektur</h2>
@@ -95,29 +95,35 @@ video{width:min(100%,43vh);margin:auto;aspect-ratio:9/16;background:#191b19}
 <small>03 / Sensordata</small>
 <h2>Hantering av sensordata</h2>
 <p>För att få tillförlitliga mätvärden med billiga jordfuktighetssensorer implementerade jag en mätrutin i koden. Matningen till pekskärmen stängs av för att minska risken för induktiva störningar. Därefter görs 11 mätningar under kort tid. De mest avvikande värdena tas bort och ett medelvärde beräknas av de återstående mätvärdena.</p>
-<p>För att förlänga sensorernas livslängd får de endast matning under den korta tid som mätningarna pågår.</p>
 <p>Via pekskärmen kan varje jordfuktighetssensor kalibreras individuellt genom att ställa in en undre och en övre gräns för det digitala mätvärdet. Det valda intervallet mappas till en fuktighetsskala från 0 till 40. Genom att anpassa intervallet får skalan högre känslighet inom det relevanta fuktighetsområdet, vilket gör det möjligt att ställa in mer träffsäkra tröskelvärden för bevattningen.</p>
 </section>
+<section id="driftsakerhet">
+<small>04 / Driftsäkerhet</small>
+<h2>Driftsäkerhet och livslängd</h2>
+<p>Eftersom systemet används i ett växthus har jag vidtagit flera åtgärder för att skydda elektroniken mot fukt. Öppningarna runt pekskärmen har tätats, och fönsterlist används för att täta skarvarna vid lådans sidolock. Kablaget förs in i lådan genom en kabelförskruvning som tätar runt kabelgenomföringen.</p>
+<p>Jag har valt ett nätaggregat med lämplig säkerhetsklassning för användningsmiljön. På drivkortet sitter även en säkring direkt efter matningsingången från nätaggregatet, som skydd mot överström.</p>
+<p>För att förlänga jordfuktighetssensorernas livslängd får de endast matning under den korta tid som mätningarna pågår.</p>
+</section>
 <section id="automation">
-<small>04 / Automation</small>
+<small>05 / Automation</small>
 <h2>Automation</h2>
 <p>Mikrokontrollern är ansluten till Wi-Fi för att kunna hålla reda på tiden utan en extern klockmodul. Systemet mäter jordfuktigheten sex gånger per dag. Mätvärdena jämförs med individuellt inställda tröskelvärden för att avgöra om bevattning behövs.</p>
 <p>Mätdata lagras under en månads tid och kan visualiseras i form av grafer på pekskärmen. De fyra pumparna är placerade i en gemensam vattentunna utanför växthuset.</p>
 </section>
 <section class="row" id="grafer">
-<div><small>05 / Mätdata</small><h2>Jordfuktighet över tid</h2>
+<div><small>06 / Mätdata</small><h2>Jordfuktighet över tid</h2>
 <p>Här visas hur mätvärden och bevattningstillfällen visualiseras i form av grafer. De två blå staplarna representerar aktiveringen av de två pumpar som bevattnar salladen. Efter bevattningen kan en viss ökning av jordfuktigheten observeras i grafen.</p>
 <p>Vid tidpunkten för videoinspelningen var systemet ännu inte fullständigt kalibrerat.</p></div>
 <video aria-label="Grafer på bevattningssystemets pekskärm" controls playsinline muted preload="metadata" src="bilder/bevattning-grafer.mp4#t=0.1"></video>
 </section>
 <section class="row" id="manuell">
-<div><small>06 / Manuell styrning</small><h2>Manuell styrning och kalibrering</h2>
+<div><small>07 / Manuell styrning</small><h2>Manuell styrning och kalibrering</h2>
 <p>I videon demonstreras manuell mätning och bevattning, samt en tidigare version av dataloggningssystemet som senare utvecklades till grafer. Videon visar även en äldre variant av sensorkalibreringen, där endast den undre gränsen kunde justeras.</p>
 <p>Bland inställningarna för gurkans pump syns tröskelvärdet för bevattning och bevattningstiden, som vid inspelningstillfället ännu inte var färdigkalibrerade. Här finns även en knapp för att avaktivera den automatiska bevattningen.</p></div>
 <video aria-label="Ljudlös demonstration av manuell mätning, bevattning och sensorkalibrering" controls playsinline muted preload="metadata" src="bilder/bevattning-manuell.mp4#t=0.1"></video>
 </section>
 <section class="row" id="demo">
-<div><small>07 / Demonstration</small><h2>Bevattning i växthuset</h2>
+<div><small>08 / Demonstration</small><h2>Bevattning i växthuset</h2>
 <p>I filmen visar jag hur jag har dragit slangarna fram till plantorna i växthuset. Totalt används över 50 meter silikonslang i systemet.</p>
 <p>En av de större utmaningarna för att få en tillförlitlig bevattning har varit placeringen av silikonslangarna och utformningen av deras bevattningshål. Problemet uppstår när en pump via en slang förser flera krukor med vatten eller när en större yta, som salladsbädden, ska bevattnas. I dessa fall har flera anpassningar av slangarna behövts för att åstadkomma en jämnare vattenfördelning.</p></div>
 <video aria-label="Demonstration av bevattningen i växthuset" controls playsinline muted preload="metadata" src="bilder/bevattning-demo.mp4#t=0.1"></video>
